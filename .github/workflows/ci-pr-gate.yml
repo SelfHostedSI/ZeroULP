@@ -1,0 +1,26 @@
+name: ci-pr-gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci-pr-gate:
+    name: ci-pr-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run CPU-only ZeroULP unit tests
+        run: python -B -W error -m unittest tests.test_zeroulp.VerifyTests tests.test_zeroulp.ReceiptTests tests.test_zeroulp.GateTests tests.test_tsa_der tests.test_release_cert tests.test_quant_audit -v
