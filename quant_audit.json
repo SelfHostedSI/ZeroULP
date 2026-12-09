@@ -1,0 +1,250 @@
+{
+  "base_url": "http://127.0.0.1:49201/v1",
+  "bos_control": {
+    "bos_token": null,
+    "bos_token_id": 1,
+    "mode": "text_probe_unverified_bos",
+    "verified": false
+  },
+  "bundle_merkle_root_sha256": null,
+  "created_utc": "2026-12-09T13:18:08Z",
+  "exit_code": 2,
+  "metrics": {
+    "indent_artifact_count": 0,
+    "loop_rate_diff": 0.0,
+    "loop_rate_no_bos": 0.0,
+    "loop_rate_plus_bos": 0.0,
+    "mean_nll_ratio": 1.0,
+    "nll_no_bos": 0.8,
+    "nll_plus_bos": 0.8,
+    "pos0_nll_delta": 0.0,
+    "qa_acc_no_bos": 0.25,
+    "qa_acc_plus_bos": 0.25,
+    "qa_flip_count": 0,
+    "qa_flip_rate": 0.0,
+    "qa_target_mass_no_bos": 0.25,
+    "qa_target_mass_plus_bos": 0.25
+  },
+  "model": "m",
+  "polarity_fault": null,
+  "probe_count": 16,
+  "probe_suite_sha256": "f225c92c1008bb455c0d0a37ad898020fda721d96cc964f9703f56ee5aa9d32e",
+  "probes": {
+    "continuation": [
+      {
+        "aligned_tokens": 15,
+        "id": "prose_0",
+        "kind": "prose_continuation",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 19,
+        "id": "prose_1",
+        "kind": "prose_continuation",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 15,
+        "id": "prose_2",
+        "kind": "prose_continuation",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 17,
+        "id": "prose_3",
+        "kind": "prose_continuation",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 2,
+        "id": "py_0",
+        "kind": "python_stub",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 4,
+        "id": "py_1",
+        "kind": "python_stub",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 2,
+        "id": "py_2",
+        "kind": "python_stub",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      },
+      {
+        "aligned_tokens": 2,
+        "id": "py_3",
+        "kind": "python_stub",
+        "nll_no_bos": 0.8,
+        "nll_plus_bos": 0.8,
+        "nll_ratio": 1.0,
+        "pos0_nll_delta": 0.0
+      }
+    ],
+    "greedy": [
+      {
+        "id": "py_0",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "python_stub",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "py_1",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "python_stub",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "py_2",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "python_stub",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "py_3",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "python_stub",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "arith_0",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "arithmetic_greedy",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "arith_1",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "arithmetic_greedy",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "arith_2",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "arithmetic_greedy",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      },
+      {
+        "id": "arith_3",
+        "indent_artifact_spaces_no_bos": null,
+        "indent_artifact_spaces_plus_bos": null,
+        "kind": "arithmetic_greedy",
+        "loop_no_bos": false,
+        "loop_plus_bos": false,
+        "unique_trigram_ratio_no_bos": 1.0,
+        "unique_trigram_ratio_plus_bos": 1.0
+      }
+    ],
+    "mcq": [
+      {
+        "flipped": false,
+        "id": "mcq_0",
+        "target": "B",
+        "target_mass_no_bos": 0.013038,
+        "target_mass_plus_bos": 0.013038,
+        "top1_no_bos": "A",
+        "top1_plus_bos": "A",
+        "valid": true
+      },
+      {
+        "flipped": false,
+        "id": "mcq_1",
+        "target": "C",
+        "target_mass_no_bos": 0.013038,
+        "target_mass_plus_bos": 0.013038,
+        "top1_no_bos": "A",
+        "top1_plus_bos": "A",
+        "valid": true
+      },
+      {
+        "flipped": false,
+        "id": "mcq_2",
+        "target": "D",
+        "target_mass_no_bos": 0.013038,
+        "target_mass_plus_bos": 0.013038,
+        "top1_no_bos": "A",
+        "top1_plus_bos": "A",
+        "valid": true
+      },
+      {
+        "flipped": false,
+        "id": "mcq_3",
+        "target": "A",
+        "target_mass_no_bos": 0.960886,
+        "target_mass_plus_bos": 0.960886,
+        "top1_no_bos": "A",
+        "top1_plus_bos": "A",
+        "valid": true
+      }
+    ]
+  },
+  "remediation_hint": null,
+  "schema": "zeroulp-quant-audit/1",
+  "tokenizer_lint": {
+    "add_bos_token": null,
+    "bos_token": null,
+    "bos_token_id": null,
+    "checked": false,
+    "model_type": null,
+    "tokenizer_dir": null,
+    "warnings": []
+  },
+  "verdict": "WARN",
+  "warnings": [
+    {
+      "code": "text_probe_unverified_bos",
+      "detail": "Server/tokenizer did not expose verifiable +BOS vs no-BOS token control"
+    }
+  ]
+}

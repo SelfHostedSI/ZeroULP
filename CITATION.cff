@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use ZeroULP, please cite it as below."
+title: "ZeroULP: open verification, determinism and formal proofs for local LLM inference on Apple silicon"
+type: software
+version: 0.1.0
+date-released: 2026-12-01
+license: Apache-2.0
+authors:
+  - given-names: Steven
+    family-names: Kramp
+    alias: SelfHostedSI
+keywords:
+  - deterministic inference
+  - bit-exact
+  - Metal 4
+  - Lean 4
+  - MLX
+  - Apple silicon
+abstract: >-
+  ZeroULP bundles a one-file verifier for OpenAI-compatible local endpoints, 176 machine-checked Lean 4 theorems (74 core
+  reduction-schedule theorems plus 20 SameText speculative-sampling theorems, 0 sorry and 0 custom axioms, plus 82
+  KVReplayMask theorems on the KV page hash and an integer logit mask with 0 axioms of any kind), deterministic Metal 4 NAX
+  kernels, KV-ReplayProof live GPU KV-cache hashing, and an observed fragment-layout atlas for matmul2d on applegpu_g17d.

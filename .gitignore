@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Local run output
+zeroulp_report.json
+zeroulp_report.md
+*.tsq
+*.tsr
+*.lake/
+.lake/

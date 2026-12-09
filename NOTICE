@@ -1,0 +1,15 @@
+ZeroULP
+Copyright 2026 Steven Kramp (@SelfHostedSI)
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+ZeroULP runs on top of, and is designed to be used with, third-party software that is NOT included in this
+repository and is distributed under its own licenses:
+
+  * MLX (https://github.com/ml-explore/mlx), MIT License
+  * Lean 4 (https://lean-lang.org), Apache License 2.0
+  * Apple Metal and Metal Performance Primitives, used through their public API only; no Apple headers or binaries
+    are redistributed here. Metal is a trademark of Apple Inc.
+
+The names of other projects mentioned in the documentation (for example TensorFold, llama.cpp, oMLX) belong to
+their respective authors; they are mentioned for compatibility and comparison only.

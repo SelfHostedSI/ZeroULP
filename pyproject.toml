@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeroulp"
+version = "0.1.0"
+description = "Open verification, determinism and formal-proof toolkit for local LLM inference on Apple silicon"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Steven Kramp (@SelfHostedSI)" }]
+keywords = ["deterministic inference", "bit-exact", "Metal 4", "Lean 4", "MLX"]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["mlx", "numpy"]
+
+[project.scripts]
+zeroulp-verify = "zeroulp.verify:main"
+
+[tool.setuptools]
+packages = ["zeroulp"]
