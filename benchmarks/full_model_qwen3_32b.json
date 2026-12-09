@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-01",
+  "end_logits": {
+    "per_prompt": [
+      {
+        "prompt": "p1_en_technik",
+        "stock_M5_bit_diffs": 1193184,
+        "stock_M5_max_abs": 0.6875,
+        "stock_M9_bit_diffs": 1215798,
+        "stock_M9_max_abs": 0.584,
+        "values_M5": 1367424,
+        "values_M9": 1367424,
+        "zeroulp_M5_bit_diffs": 0,
+        "zeroulp_M9_bit_diffs": 0,
+        "zeroulp_kv_bit_diffs": 0,
+        "zeroulp_max_ulp": 0
+      },
+      {
+        "prompt": "p2_de_alltag",
+        "stock_M5_bit_diffs": 1218883,
+        "stock_M5_max_abs": 0.5312,
+        "stock_M9_bit_diffs": 1172655,
+        "stock_M9_max_abs": 0.5938,
+        "values_M5": 1367424,
+        "values_M9": 1367424,
+        "zeroulp_M5_bit_diffs": 0,
+        "zeroulp_M9_bit_diffs": 0,
+        "zeroulp_kv_bit_diffs": 0,
+        "zeroulp_max_ulp": 0
+      },
+      {
+        "prompt": "p3_python_code",
+        "stock_M5_bit_diffs": 1250004,
+        "stock_M5_max_abs": 0.5977,
+        "stock_M9_bit_diffs": 1240183,
+        "stock_M9_max_abs": 0.5469,
+        "values_M5": 1367424,
+        "values_M9": 1367424,
+        "zeroulp_M5_bit_diffs": 0,
+        "zeroulp_M9_bit_diffs": 0,
+        "zeroulp_kv_bit_diffs": 0,
+        "zeroulp_max_ulp": 0
+      },
+      {
+        "prompt": "p4_code_refactor",
+        "stock_M5_bit_diffs": 1231427,
+        "stock_M5_max_abs": 2.4375,
+        "stock_M9_bit_diffs": 1259917,
+        "stock_M9_max_abs": 1.6875,
+        "values_M5": 1367424,
+        "values_M9": 1367424,
+        "zeroulp_M5_bit_diffs": 0,
+        "zeroulp_M9_bit_diffs": 0,
+        "zeroulp_kv_bit_diffs": 0,
+        "zeroulp_max_ulp": 0
+      }
+    ],
+    "stock_bit_diffs": 9782051,
+    "stock_diff_percent": 89.42,
+    "total_values": 10939392,
+    "zeroulp_bit_diffs": 0,
+    "zeroulp_kv_bit_diffs": 0
+  },
+  "environment": {
+    "device": "Apple M5 Ultra",
+    "mlx": "0.32.4",
+    "mlx_lm": "0.32.3.dev8+g0d4d3d04f",
+    "python": "3.13.17"
+  },
+  "model": {
+    "head_dim": 128,
+    "heads": 64,
+    "hidden": 5120,
+    "kv_heads": 8,
+    "layers": 64,
+    "name": "Qwen3-32B 4-bit (MLX)",
+    "vocab": 151936
+  },
+  "negative_controls": [
+    {
+      "detected": true,
+      "engine": "zeroulp",
+      "name": "batch_dependent_rng"
+    },
+    {
+      "detected": true,
+      "engine": "zeroulp",
+      "name": "no_rollback"
+    },
+    {
+      "detected": true,
+      "engine": "zeroulp",
+      "name": "wrong_seed"
+    },
+    {
+      "detected": true,
+      "engine": "stock",
+      "name": "stock_mlx_without_determinism"
+    }
+  ],
+  "peak_memory_gib": {
+    "max_rss": 17.627,
+    "mlx_peak": 18.14
+  },
+  "runtime_seconds": 99.28,
+  "sametext": {
+    "identical": 12,
+    "runs": [
+      {
+        "T": 0.0,
+        "accepted": 20,
+        "drafted": 116,
+        "drafter": "misch50",
+        "gamma": 4,
+        "prompt": "p1_en_technik",
+        "rollbacks": 29,
+        "text_sha256": "c49a36f025e8d19ebe327cc1ee4eaba9a49b59974f48e5952c577198c379b6d0",
+        "text_sha256_equal": true,
+        "token_sha256": "94443c2d413ad5508cce9e95cf93730eeacb10c85a196ddae3cf9b91d0950c09",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.7,
+        "accepted": 20,
+        "drafted": 174,
+        "drafter": "misch50",
+        "gamma": 6,
+        "prompt": "p1_en_technik",
+        "rollbacks": 29,
+        "text_sha256": "89d7b1283d97fa193a144b691544c184953f075f00b7e7e507abe9c1f8262b03",
+        "text_sha256_equal": true,
+        "token_sha256": "3507b4f1e64a7ea41bf261b615aa17a799e6124ec42bf87c0d21fc01f0dfa566",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 1.0,
+        "accepted": 20,
+        "drafted": 232,
+        "drafter": "misch50",
+        "gamma": 8,
+        "prompt": "p1_en_technik",
+        "rollbacks": 29,
+        "text_sha256": "02ac398750c9327af5add7c4d2d418a659e7d844bc5304d06246744f31f1994d",
+        "text_sha256_equal": true,
+        "token_sha256": "d0e1a90415b0766efc25401f9a92245fc3f82f6566bc3e3edef499dcdf1fdc91",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.0,
+        "accepted": 24,
+        "drafted": 100,
+        "drafter": "misch50",
+        "gamma": 4,
+        "prompt": "p2_de_alltag",
+        "rollbacks": 25,
+        "text_sha256": "5050b2f587e22ffcd7d93cca24354aee9be203ab3116a336b46b37bce6a61c97",
+        "text_sha256_equal": true,
+        "token_sha256": "672990cdafe2303b4f5e16a39870d7fcb7912110c7ffa1961a136b720b0bec2b",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.7,
+        "accepted": 24,
+        "drafted": 150,
+        "drafter": "misch50",
+        "gamma": 6,
+        "prompt": "p2_de_alltag",
+        "rollbacks": 25,
+        "text_sha256": "6669987fb97989b2410785ae29cfec74176d77920d8ce035d48f5afaf1c92f90",
+        "text_sha256_equal": true,
+        "token_sha256": "007b3070ab5e9b284182389fe02d326862c7ae085dd5c865b312f1f4be87f652",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 1.0,
+        "accepted": 24,
+        "drafted": 200,
+        "drafter": "misch50",
+        "gamma": 8,
+        "prompt": "p2_de_alltag",
+        "rollbacks": 25,
+        "text_sha256": "4753147d443daed0c174fb92096958f711f8568123b82665a76280bda326fcda",
+        "text_sha256_equal": true,
+        "token_sha256": "86ff3a6a702a457ec38c7d0af615454de3b35fe320b1662119f4aee321304621",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.0,
+        "accepted": 18,
+        "drafted": 124,
+        "drafter": "misch50",
+        "gamma": 4,
+        "prompt": "p3_python_code",
+        "rollbacks": 31,
+        "text_sha256": "156f039ac31c8f089aa68e8e3ef2002547d26fabccccfe9a845e8fdac713fde5",
+        "text_sha256_equal": true,
+        "token_sha256": "dfc157061d7d4df87077a9192199a99e090e82160841d38237d007fa40523d32",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.7,
+        "accepted": 18,
+        "drafted": 186,
+        "drafter": "misch50",
+        "gamma": 6,
+        "prompt": "p3_python_code",
+        "rollbacks": 31,
+        "text_sha256": "ba4d1d5e5f159ce8088c8a9286b6077047452ec67655676ef506677f3092228c",
+        "text_sha256_equal": true,
+        "token_sha256": "b9cd6ecb8bd45fc17a835de21e4b72fce3aa4973bb9bd0b92b6b216f02ab05a3",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 1.0,
+        "accepted": 18,
+        "drafted": 248,
+        "drafter": "misch50",
+        "gamma": 8,
+        "prompt": "p3_python_code",
+        "rollbacks": 31,
+        "text_sha256": "11a3688fa06faf81ad710b2cb5b0b3b80c020ae693fbd8ffb8e4cd96e88720fb",
+        "text_sha256_equal": true,
+        "token_sha256": "9bdaacb9a0902248bc45db03719df2c584bd8d6a072c5d3d0c6153f6353ee57c",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.0,
+        "accepted": 41,
+        "drafted": 66,
+        "drafter": "prompt_lookup",
+        "gamma": 8,
+        "prompt": "p4_code_refactor",
+        "rollbacks": 4,
+        "text_sha256": "7df1cfdde1776dceee245d4c5083e4e8a93b15d1bff91aa661dbbb477fc7f2f2",
+        "text_sha256_equal": true,
+        "token_sha256": "c447063132bb4d3742c65060172b8fb6154d542c124739826f02f24be7ea54ee",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 0.7,
+        "accepted": 41,
+        "drafted": 66,
+        "drafter": "prompt_lookup",
+        "gamma": 8,
+        "prompt": "p4_code_refactor",
+        "rollbacks": 4,
+        "text_sha256": "7df1cfdde1776dceee245d4c5083e4e8a93b15d1bff91aa661dbbb477fc7f2f2",
+        "text_sha256_equal": true,
+        "token_sha256": "c447063132bb4d3742c65060172b8fb6154d542c124739826f02f24be7ea54ee",
+        "token_sha256_equal": true
+      },
+      {
+        "T": 1.0,
+        "accepted": 41,
+        "drafted": 66,
+        "drafter": "prompt_lookup",
+        "gamma": 8,
+        "prompt": "p4_code_refactor",
+        "rollbacks": 4,
+        "text_sha256": "7df1cfdde1776dceee245d4c5083e4e8a93b15d1bff91aa661dbbb477fc7f2f2",
+        "text_sha256_equal": true,
+        "token_sha256": "c447063132bb4d3742c65060172b8fb6154d542c124739826f02f24be7ea54ee",
+        "token_sha256_equal": true
+      }
+    ],
+    "total_rollbacks": 267,
+    "total_runs": 12
+  },
+  "schema": "zeroulp-benchmark/full-model-1",
+  "seed": 20261201,
+  "source_results_sha256": "6247e94af2550cac12b2a23ce61275ef93d6a94db567a583b201904f21ca4d3f",
+  "speed": {
+    "T": 0.7,
+    "median_tok_s": {
+      "apple_stock_M1": 38.038,
+      "zeroulp_M1": 20.887,
+      "zeroulp_sametext_prompt_lookup": 52.484
+    },
+    "pld_acceptance_rate": [
+      0.6951219512195121,
+      0.6951219512195121,
+      0.6951219512195121
+    ],
+    "pld_tokens_per_round": [
+      5.333333333333333,
+      5.333333333333333,
+      5.333333333333333
+    ],
+    "prompt": "p4_code_refactor",
+    "runs_per_setting": 3,
+    "sametext_pld_vs_stock": 1.3798,
+    "sametext_pld_vs_zeroulp": 2.5128,
+    "text_sha256_identical_across_runs": {
+      "stock_M1": true,
+      "zeroulp_M1": true,
+      "zeroulp_sametext_pld": true
+    },
+    "tok_s_runs": {
+      "apple_stock_M1": [
+        38.038,
+        38.067,
+        37.984
+      ],
+      "zeroulp_M1": [
+        20.832,
+        20.887,
+        20.927
+      ],
+      "zeroulp_sametext_prompt_lookup": [
+        52.698,
+        52.484,
+        52.177
+      ]
+    },
+    "tokens_per_run": 64,
+    "zeroulp_vs_stock": 0.5491
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "cross_server_shared_model": {
+    "bit_identical": 2,
+    "model": "Qwen3.8-27B",
+    "prompts_compared": 3
+  },
+  "date": "2026-12-01",
+  "environment": {
+    "c_compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "device": "Apple M5 Ultra (applegpu_g17d)",
+    "mlx_versions": [
+      "0.32.4",
+      "0.32.5"
+    ]
+  },
+  "live_servers": {
+    "omlx__inkling-2-mini-oq4e-mtp": {
+      "by_check": {
+        "concurrency": "2/3",
+        "repeat": "3/3",
+        "seed": "3/3"
+      },
+      "checks_executed": 9,
+      "checks_failed": 1,
+      "hash_mode": "content+reasoning",
+      "loaded": true,
+      "median_tok_s": 120.46,
+      "model": "inkling-2-mini-oq4e-mtp",
+      "peak_footprint_gib": 20.0,
+      "peak_rss_gib": 16.198,
+      "server": "omlx"
+    },
+    "omlx__qwen38-27b-oq4e-mtp": {
+      "by_check": {
+        "concurrency": "3/3",
+        "repeat": "3/3",
+        "seed": "3/3"
+      },
+      "checks_executed": 9,
+      "checks_failed": 0,
+      "hash_mode": "content",
+      "loaded": true,
+      "median_tok_s": 71.48,
+      "model": "qwen38-27b-oq4e-mtp",
+      "peak_footprint_gib": 21.0,
+      "peak_rss_gib": 16.843,
+      "server": "omlx"
+    },
+    "tensorfold__inkling-2-mini-oq4e-mtp": {
+      "by_check": null,
+      "checks_executed": null,
+      "checks_failed": null,
+      "hash_mode": null,
+      "loaded": false,
+      "median_tok_s": null,
+      "model": "inkling-2-mini-oq4e-mtp",
+      "peak_footprint_gib": 0.0,
+      "peak_rss_gib": 0.009,
+      "server": "tensorfold"
+    },
+    "tensorfold__qwen38-27b-oq4e-mtp": {
+      "by_check": {
+        "concurrency": "3/3",
+        "repeat": "3/3",
+        "seed": "3/3"
+      },
+      "checks_executed": 9,
+      "checks_failed": 0,
+      "hash_mode": "content",
+      "loaded": true,
+      "median_tok_s": 43.45,
+      "model": "qwen38-27b-oq4e-mtp",
+      "peak_footprint_gib": 28.0,
+      "peak_rss_gib": 16.213,
+      "server": "tensorfold"
+    }
+  },
+  "preregistered_hypotheses": {
+    "both_servers_on_inkling_2_mini": "NOT_CONFIRMED",
+    "fma_contraction_witnesses": "CONFIRMED",
+    "hygiene": "CONFIRMED",
+    "mlx_0_32_5_replay_proof_compatibility": "CONFIRMED",
+    "reduction_order_witnesses": "CONFIRMED"
+  },
+  "preregistered_hypotheses_note": "both_servers_on_inkling_2_mini is NOT_CONFIRMED because TensorFold 1.3.7 could not load that checkpoint; the shared Qwen3.8-27B fallback was measured separately and does not change that status.",
+  "replay_proof_mlx_update": {
+    "mlx_0.32.4": {
+      "exp_rsqrt_bf16_bit_diffs": [
+        0,
+        0,
+        0
+      ],
+      "layer_L128_M5_bit_diffs_y_a_yb": [
+        0,
+        0,
+        0
+      ],
+      "negative_controls_caught": 2,
+      "selftest_ok": true,
+      "values_each": 1048576
+    },
+    "mlx_0.32.5": {
+      "exp_rsqrt_bf16_bit_diffs": [
+        0,
+        0,
+        0
+      ],
+      "layer_L128_M5_bit_diffs_y_a_yb": [
+        0,
+        0,
+        0
+      ],
+      "negative_controls_caught": 2,
+      "selftest_ok": true,
+      "values_each": 1048576
+    },
+    "pinned_sha256_from_0_32_4_matched_on_0_32_5": true
+  },
+  "schema": "zeroulp-benchmark/stage-b-live-servers-1",
+  "source_results_sha256": "40dd6f355cf49fd20c96ae3fcb312b00b6b91237c7741b9c3d47f725a46ab45e",
+  "stage_b": {
+    "hypothesis_detail": {
+      "fma": {
+        "mlx_0.32.4": {
+          "a1_protected_bitdiffs_vs_c": 0,
+          "a1_protected_contractions": 0,
+          "a2_default_contractions": 65536,
+          "ok": true,
+          "witness_all_distinct": true,
+          "witness_n": 65536
+        },
+        "mlx_0.32.5": {
+          "a1_protected_bitdiffs_vs_c": 0,
+          "a1_protected_contractions": 0,
+          "a2_default_contractions": 65536,
+          "ok": true,
+          "witness_all_distinct": true,
+          "witness_n": 65536
+        }
+      },
+      "reduction": {
+        "mlx_0.32.4": {
+          "b1_linear_diffs": 0,
+          "b1_tree_scalar_diffs": 0,
+          "b1_tree_simd_butterfly_diffs": 0,
+          "b2_reverse_vs_linear_diffs": 4096,
+          "ok": true,
+          "witness_all_pairwise_distinct": true,
+          "witness_n": 4096
+        },
+        "mlx_0.32.5": {
+          "b1_linear_diffs": 0,
+          "b1_tree_scalar_diffs": 0,
+          "b1_tree_simd_butterfly_diffs": 0,
+          "b2_reverse_vs_linear_diffs": 4096,
+          "ok": true,
+          "witness_all_pairwise_distinct": true,
+          "witness_n": 4096
+        }
+      }
+    },
+    "mlx_0.32.4": {
+      "contract_fast_pragma_contractions": 65536,
+      "default_a_times_b_plus_c_contractions": 65536,
+      "explicit_fma_bit_diffs_vs_c99_fmaf": 0,
+      "fma_triples": 65536,
+      "linear_chain_diffs": 0,
+      "negative_control_reverse_chain_diffs": 4096,
+      "pair_tree_scalar_diffs": 0,
+      "pair_tree_simd_butterfly_diffs": 0,
+      "protected_kernel_bit_diffs_vs_c99": 0,
+      "protected_kernel_contractions": 0,
+      "reassociate_pragma_linear_diffs": 0,
+      "reduction_vectors": 4096,
+      "separate_statements_without_pragma_contractions": 0
+    },
+    "mlx_0.32.5": {
+      "contract_fast_pragma_contractions": 65536,
+      "default_a_times_b_plus_c_contractions": 65536,
+      "explicit_fma_bit_diffs_vs_c99_fmaf": 0,
+      "fma_triples": 65536,
+      "linear_chain_diffs": 0,
+      "negative_control_reverse_chain_diffs": 4096,
+      "pair_tree_scalar_diffs": 0,
+      "pair_tree_simd_butterfly_diffs": 0,
+      "protected_kernel_bit_diffs_vs_c99": 0,
+      "protected_kernel_contractions": 0,
+      "reassociate_pragma_linear_diffs": 0,
+      "reduction_vectors": 4096,
+      "separate_statements_without_pragma_contractions": 0
+    }
+  }
+}
