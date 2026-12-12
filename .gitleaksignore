@@ -1,0 +1,13 @@
+# Verified false positives: SHA-256 token digests in benchmark summary JSON (not secrets)
+benchmarks/full_model_qwen3_32b.json:generic-api-key:119
+benchmarks/full_model_qwen3_32b.json:generic-api-key:132
+benchmarks/full_model_qwen3_32b.json:generic-api-key:145
+benchmarks/full_model_qwen3_32b.json:generic-api-key:158
+benchmarks/full_model_qwen3_32b.json:generic-api-key:171
+benchmarks/full_model_qwen3_32b.json:generic-api-key:184
+benchmarks/full_model_qwen3_32b.json:generic-api-key:197
+benchmarks/full_model_qwen3_32b.json:generic-api-key:210
+benchmarks/full_model_qwen3_32b.json:generic-api-key:223
+benchmarks/full_model_qwen3_32b.json:generic-api-key:236
+benchmarks/full_model_qwen3_32b.json:generic-api-key:249
+benchmarks/full_model_qwen3_32b.json:generic-api-key:262

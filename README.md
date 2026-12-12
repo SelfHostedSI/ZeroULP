@@ -14,7 +14,11 @@
 > of one at a time. ZeroULP changes **0**. With SameText and Prompt-Lookup it writes the same text as the plain run
 > (12/12 SHA-256, despite 267 real rollbacks) and, **on a repetition-heavy code-refactor prompt, runs at 52.48 tokens/s:
 > 1.38x faster than stock MLX** (38.04 tokens/s). ZeroULP alone is 45 % slower than stock; the speed comes from the
-> turbo. Details and limits: [Full model](#full-model-0-ulp-across-all-64-layers-of-qwen3-32b).
+> turbo.
+>
+> *Provenance:* Summarized in [`benchmarks/full_model_qwen3_32b.json`](benchmarks/full_model_qwen3_32b.json)
+> (external raw source SHA-256 `6247e94af2550cac12b2a23ce61275ef93d6a94db567a583b201904f21ca4d3f`; full 64-layer
+> driver script is not bundled). Details and limits: [Full model](#full-model-0-ulp-across-all-64-layers-of-qwen3-32b).
 
 Same prompt, same weights, same seed - and your local model answers differently depending on how many other
 requests share the batch. ZeroULP gives you seven things to deal with that:
@@ -129,8 +133,12 @@ it the command exits with code `2` and a clear message instead of failing silent
 
 The tables further down measure a single layer. This section is the whole model: **Qwen3-32B-4bit**, all
 **64 layers**, vocabulary **151,936**, 4-bit weights untouched, **18.14 GiB** peak MLX memory, 4 real prompts (English,
-German, Python, a code refactor), one Apple M5 Ultra (MLX 0.32.4), one run of 99.3 s. Full tables and raw numbers:
-[`benchmarks/full_model_qwen3_32b.md`](benchmarks/full_model_qwen3_32b.md).
+German, Python, a code refactor), one Apple M5 Ultra (MLX 0.32.4), one run of 99.3 s. Extracted metrics ship in
+[`benchmarks/full_model_qwen3_32b.json`](benchmarks/full_model_qwen3_32b.json) and
+[`benchmarks/full_model_qwen3_32b.md`](benchmarks/full_model_qwen3_32b.md) (derived from external raw results file
+SHA-256 `6247e94af2550cac12b2a23ce61275ef93d6a94db567a583b201904f21ca4d3f`).
+
+*Reported external benchmark: the 64-layer model harness and upstream raw log are external artifacts not shipped in this repository.*
 
 | Claim | Measured result | Setup |
 | :--- | :--- | :--- |
@@ -184,7 +192,9 @@ One full transformer + MoE layer (full NoPE attention plus a 256-expert 4-bit Mo
 layer 1 of an 816B-class MoE checkpoint, on **two Apple M5 Ultra Macs connected by Thunderbolt 5 RDMA (JACCL)**, in a
 1-cable and a 2-cable topology. Activations and the prefix KV cache are deterministically generated random values,
 not real text. Timings: DRAM-cold (512 MiB flush), n = 30, median. All numbers below are copied from the raw
-measurement files of the runs; nothing was re-tuned after seeing the data.
+measurement files of an external run; nothing was re-tuned after seeing the data.
+
+*Provenance flag: unlike `benchmarks/full_model_qwen3_32b.json` and `benchmarks/air_cert_stage_b_live_servers.json`, no raw JSON file for this two-Mac MoE layer-1 table ships in `benchmarks/`; treat these rows as author-reported external measurements.*
 
 What the two big counts are (all fp32 output words, each 32-bit pattern compared bit for bit):
 
