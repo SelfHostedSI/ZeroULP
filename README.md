@@ -65,7 +65,7 @@ requests share the batch. ZeroULP gives you seven things to deal with that:
    allow set, batch invariance). **176** theorems in total. Details in
    [Zero-axiom proofs](#zero-axiom-proofs-kv-page-hash-and-integer-logit-mask).
 
-## Quickstart (one command)
+## Quickstart
 
 Install the stdlib CLI (`zeroulp-verify`) or run directly from a clone (Python 3.10+, zero dependencies):
 
@@ -74,11 +74,20 @@ pip install -e .          # installs zeroulp-verify (add ".[gpu]" on Apple silic
 python -B -m zeroulp.verify -e local=http://127.0.0.1:8080 --model YOUR_MODEL --runs 5
 ```
 
-No local server running yet? Run the CPU-only C99-vs-pinned-Apple-GPU check in under 2 seconds (needs only a C99 compiler):
+### ReplayProof on CPU
+
+From the repository root, use Python 3.10 or later in a virtual environment with NumPy and a C99 compiler
+(Clang or GCC). Keep the `c_ref/` directory in the checkout. This test needs no model server, MLX or GPU.
 
 ```bash
-python3 -B -m zeroulp.replay_proof --cpu-only | tail -n 5
+python3 -m pip install -e ".[cpu]"
+python3 -B -m zeroulp.replay_proof --cpu-only
 ```
+
+If NumPy is already available in the checkout environment, run just the second command.
+Inspect the exit status directly. Code 0 means all five comparisons and the input checks passed,
+1 means a mismatch, and 2 means the check was skipped or the command line was invalid.
+The reference values are recorded GPU outputs. No GPU is tested by this command.
 
 ```text
  "matches": 5,
@@ -120,7 +129,7 @@ python3 -B -m zeroulp.air_cert --selftest       # AIR-Cert: compile all 26 kerne
 python3 -B -m zeroulp.air_cert --fma-matrix     # AIR-Cert: only the 40-cell FMA contraction probe (what does Metal do with a*b+c?)
 python3 -B -m zeroulp.sametext --selftest       # SameText: Philox GPU == CPU, speculative == autoregressive SHA-256 at T = 0.8 across 4096 (about a second, exit 0 = ok)
 python3 -B -m zeroulp.replay_proof --selftest   # ReplayProof: C99 CPU == Metal GPU, 0 bit diffs on ops and a full layer (about a second, exit 0 = ok)
-python3 -B -m zeroulp.replay_proof --cpu-only   # ReplayProof without a GPU (any OS with a C compiler): C99 results vs the pinned Apple GPU SHA-256
+python3 -B -m zeroulp.replay_proof --cpu-only   # ReplayProof without a GPU (NumPy and a C99 compiler): C99 results vs the pinned Apple GPU SHA-256
 python3 -B -m zeroulp.kv_replay --selftest      # KV-ReplayProof: integer Metal KV page hash == C99, 0 floating-point instructions, 13 negative controls (exit 0 = ok)
 python3 -B -m zeroulp.kv_replay --cpu-only      # KV-ReplayProof without a GPU: C99 digests vs the pinned Apple GPU digests, NEON == scalar
 ```

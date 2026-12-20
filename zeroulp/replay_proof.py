@@ -21,7 +21,7 @@ Command line:
     python3 -B -m zeroulp.replay_proof --selftest    # live CPU == GPU self-test (about 1 s): JSON on stdout, PASS/FAIL on stderr
     python3 -B -m zeroulp.replay_proof --cpu-only    # no GPU needed: C99 results vs the pinned Apple GPU SHA-256
 
-Exit codes: 0 pass, 1 fail, 2 skipped (no MLX / Metal GPU for `--selftest`, no C compiler for either mode).
+Exit codes: 0 pass, 1 fail, 2 skipped (missing NumPy, C reference files or C compiler, or no MLX / Metal GPU for `--selftest`).
 """
 
 from __future__ import annotations
@@ -38,17 +38,28 @@ import sys
 import tempfile
 import time
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:
+    if __name__ != "__main__" or exc.name != "numpy":
+        raise
+    np = None
 
-try:  # the C99 reference works without MLX; everything on the GPU needs it
-    import mlx.core as mx
-except ImportError:  # pragma: no cover - depends on the interpreter
-    mx = None
+mx = None
+if np is not None and not (__name__ == "__main__" and "--cpu-only" in sys.argv[1:]):
+    try:
+        import mlx.core as mx
+    except ImportError:  # pragma: no cover - depends on the interpreter
+        pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C_REF = os.path.join(ROOT, "c_ref")
 CORE_H = os.path.join(C_REF, "replay_core.h")
 CPU_C = os.path.join(C_REF, "replay_cpu.c")
+
+if __name__ == "__main__" and not all(os.path.isfile(p) for p in (CORE_H, CPU_C, os.path.join(C_REF, "replay_cpu.h"))):
+    print(json.dumps({"skipped": "missing C reference files, run from the repository root with c_ref/"}))
+    sys.exit(2)
 
 # ======================================================================================
 # Geometry (read from the one source, replay_core.h)
@@ -586,6 +597,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--selftest", action="store_true", help="live CPU == GPU self-test (default)")
     mode.add_argument("--cpu-only", action="store_true", help="no GPU: compare the C99 results with the pinned Apple GPU SHA-256")
     args = ap.parse_args(argv)
+    if np is None:
+        print(json.dumps({"skipped": 'NumPy required. In a checkout, run python3 -m pip install -e ".[cpu]"'}))
+        return 2
     if find_compiler() is None:
         print(json.dumps({"skipped": "no C compiler (set CC, or install clang / gcc)"}))
         return 2
