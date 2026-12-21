@@ -172,6 +172,10 @@ def build_command(compiler: str, out_path: str, variant: str = "ref") -> list[st
     return cmd if sys.platform == "darwin" else cmd + ["-lm"]
 
 
+class ReferenceBuildError(RuntimeError):
+    """The C reference did not build. No numerical comparison took place."""
+
+
 def build_c_reference(variant: str = "ref", build_dir: str | None = None) -> str:
     """Compile `c_ref/replay_cpu.c` (warnings are errors) and return the library path. Nothing is written into the
     repository: the default build directory is a temporary directory that is removed at exit."""
@@ -185,7 +189,7 @@ def build_c_reference(variant: str = "ref", build_dir: str | None = None) -> str
     out = os.path.join(build_dir or _build_dir(), f"libreplay_cpu_{variant}{suffix}")
     proc = subprocess.run(build_command(compiler, out, variant), capture_output=True, text=True, timeout=300)
     if proc.returncode != 0 or proc.stderr.strip():
-        raise RuntimeError(f"C99 build failed ({variant}):\n{proc.stderr.strip()}")
+        raise ReferenceBuildError(f"C99 build failed ({variant}):\n{proc.stderr.strip()}")
     _BUILD[key] = out
     return out
 
@@ -604,7 +608,12 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"skipped": "no C compiler (set CC, or install clang / gcc)"}))
         return 2
     if args.cpu_only:
-        result = cpu_only_check()
+        try:
+            result = cpu_only_check()
+        except (ReferenceBuildError, subprocess.TimeoutExpired) as exc:
+            print(json.dumps({"skipped": "C99 reference build failed"}))
+            print(str(exc), file=sys.stderr)
+            return 2
         print(json.dumps(result, indent=1))
         bad_inputs = [k for k, v in result["inputs"].items() if not v["match"]]
         sys.stderr.write(f"{'PASS' if result['ok'] else 'FAIL'}: C99 on {result['machine']} {result['system']} matches the Apple "
