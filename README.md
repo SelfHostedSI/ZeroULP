@@ -97,6 +97,8 @@ The reference values are recorded GPU outputs. No GPU is tested by this command.
 PASS: C99 on arm64 Darwin matches the Apple GPU SHA-256 in 5/5 cells
 ```
 
+The second CPU check, `python3 -B -m zeroulp.kv_replay --cpu-only`, has the same requirements and exit codes.
+
 To inspect all stdlib verifier options (`zeroulp-verify --help` / `python3 -B -m zeroulp.verify --help`):
 
 ```text
@@ -131,7 +133,7 @@ python3 -B -m zeroulp.sametext --selftest       # SameText: Philox GPU == CPU, s
 python3 -B -m zeroulp.replay_proof --selftest   # ReplayProof: C99 CPU == Metal GPU, 0 bit diffs on ops and a full layer (about a second, exit 0 = ok)
 python3 -B -m zeroulp.replay_proof --cpu-only   # ReplayProof without a GPU (NumPy and a C99 compiler): C99 results vs the pinned Apple GPU SHA-256
 python3 -B -m zeroulp.kv_replay --selftest      # KV-ReplayProof: integer Metal KV page hash == C99, 0 floating-point instructions, 13 negative controls (exit 0 = ok)
-python3 -B -m zeroulp.kv_replay --cpu-only      # KV-ReplayProof without a GPU: C99 digests vs the pinned Apple GPU digests, NEON == scalar
+python3 -B -m zeroulp.kv_replay --cpu-only      # KV-ReplayProof without a GPU (NumPy and a C99 compiler): C99 digests vs the pinned Apple GPU digests, NEON == scalar
 ```
 
 `zeroulp.air_cert` needs only the Metal compiler (`xcrun -sdk macosx metal`), no GPU and no MLX. On a machine without

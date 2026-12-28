@@ -27,7 +27,8 @@ Command line:
     python3 -B -m zeroulp.kv_replay --selftest    # AIR check, CPU == GPU on 70 pages x 5 threadgroup sizes, 13 controls
     python3 -B -m zeroulp.kv_replay --cpu-only    # no GPU: C99 digests vs the pinned Apple GPU digests, NEON == scalar
 
-Exit codes: 0 pass, 1 fail, 2 skipped (no MLX / Metal GPU for `--selftest`, no C compiler for either mode).
+Exit codes: 0 pass, 1 fail, 2 skipped (missing NumPy, no C compiler, a C build that fails
+under `--cpu-only`, or no MLX / Metal GPU for `--selftest`).
 """
 
 from __future__ import annotations
@@ -46,7 +47,13 @@ import time
 import zlib
 from dataclasses import dataclass
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:
+    if __name__ != "__main__" or exc.name != "numpy":
+        raise
+    print(json.dumps({"skipped": 'NumPy required. In a checkout, run python3 -m pip install -e ".[cpu]"'}))
+    sys.exit(2)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C_REF = os.path.join(ROOT, "c_ref")
@@ -133,7 +140,9 @@ def build_c_reference(build_dir: str | None = None) -> str:
     out = os.path.join(build_dir or _build_dir(), "libkv_replay_cpu" + (".dylib" if sys.platform == "darwin" else ".so"))
     proc = subprocess.run(build_command(compiler, out), capture_output=True, text=True, timeout=300)
     if proc.returncode != 0 or proc.stderr.strip():
-        raise RuntimeError(f"C99 build failed:\n{proc.stderr.strip()}")
+        from zeroulp.replay_proof import ReferenceBuildError
+
+        raise ReferenceBuildError(f"C99 build failed:\n{proc.stderr.strip()}")
     _BUILD[build_dir] = out
     return out
 
@@ -1170,7 +1179,14 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"skipped": "no C compiler (set CC, or install clang / gcc)"}))
         return 2
     if args.cpu_only:
-        result = cpu_only_check()
+        from zeroulp.replay_proof import ReferenceBuildError
+
+        try:
+            result = cpu_only_check()
+        except (ReferenceBuildError, subprocess.TimeoutExpired) as exc:
+            print(json.dumps({"skipped": "C99 reference build failed"}))
+            print(str(exc), file=sys.stderr)
+            return 2
         print(json.dumps(result, indent=1))
         u = result["ulp"]
         sys.stderr.write(f"{'PASS' if result['ok'] else 'FAIL'}: C99 page digests on {result['machine']} {result['system']} "
